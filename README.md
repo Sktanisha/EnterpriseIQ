@@ -82,11 +82,12 @@ The following technologies are being used or planned for implementation.
 | -------------------------- | ----------------------- |
 | Project architecture       | Completed               |
 | Python virtual environment | Configured Completed    |
-| FastAPI application        | Initial setup completed |
-| Backend health endpoint    | Implemented and tested  |
+| FastAPI application        | Initial setup Completed |
+| Backend health endpoint    | Completed               |
 | OpenAI Python SDK          | Installed               |
-| OpenAI API integration     | In progress             |
-| Document ingestion         | Planned                 |
+| OpenAI API integration     | Available as backup     |
+| NVIDIA NIM integration     | Completed and Tested    |
+| Document ingestion         | Next                    |
 | RAG pipeline               | Planned                 |
 | AI agents                  | Planned                 |
 | Frontend dashboard         | Planned                 |
@@ -140,7 +141,8 @@ This project is also a practical exploration of modern AI engineering concepts, 
 - [x] Create initial FastAPI application.
 - [x] Implement and test health endpoint.
 - [x] Install OpenAI Python SDK.
-- [ ] Complete OpenAI API integration.
+- [x] Complete NVIDIA NIM API integration.
+- [x] Test successful AI-generated responses.
 - [ ] Build document ingestion pipeline.
 - [ ] Implement RAG and semantic retrieval.
 - [ ] Develop AI agents using LangGraph.
