@@ -143,7 +143,14 @@ This project is also a practical exploration of modern AI engineering concepts, 
 - [x] Install OpenAI Python SDK.
 - [x] Complete NVIDIA NIM API integration.
 - [x] Test successful AI-generated responses.
+ ### Document Ingestion
+- [x] PDF and TXT extraction service implemented
+- [x] FastAPI document upload endpoint created
+- [x] TXT upload successfully tested
+- [x] File metadata and character count returned
 - [ ] Build document ingestion pipeline.
+- [ ] PDF upload testing
+- [ ] Text cleaning and chunking
 - [ ] Implement RAG and semantic retrieval.
 - [ ] Develop AI agents using LangGraph.
 - [ ] Build React frontend.
