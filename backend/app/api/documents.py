@@ -1,4 +1,4 @@
-
+from app.rag.vector_store import vector_store
 from fastapi import APIRouter, File, HTTPException, UploadFile
 from pypdf.errors import PdfReadError
 
@@ -46,8 +46,13 @@ async def upload_document(file: UploadFile = File(...)):
             chunk_overlap=100
         )
 
+        storage_result = vector_store.add_documents(
+            chunks=chunks,
+            filename=document["filename"]
+        )
+
         return {
-            "message": "Document processed successfully.",
+            "message": "Document processed and stored successfully.",
             "document": {
                 "filename": document["filename"],
                 "file_type": document["file_type"],
@@ -55,6 +60,7 @@ async def upload_document(file: UploadFile = File(...)):
                 "character_count": len(cleaned_text),
                 "chunk_count": len(chunks)
             },
+            "storage": storage_result,
             "chunks": chunks
         }
 
