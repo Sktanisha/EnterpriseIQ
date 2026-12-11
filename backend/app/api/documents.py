@@ -3,6 +3,7 @@ from fastapi import APIRouter, File, HTTPException, UploadFile
 from pypdf.errors import PdfReadError
 
 from app.services.document_service import document_service
+from app.services.text_processing import text_processing_service
 
 router = APIRouter()
 
@@ -27,14 +28,34 @@ async def upload_document(file: UploadFile = File(...)):
                 detail="File is too large. Maximum size is 10 MB."
             )
 
-        result = document_service.extract_text(
+        # Extract document text
+        document = document_service.extract_text(
             filename=file.filename,
             file_content=content
         )
 
+        # Clean extracted text
+        cleaned_text = text_processing_service.clean_text(
+            document["text"]
+        )
+
+        # Split cleaned text into chunks
+        chunks = text_processing_service.chunk_text(
+            cleaned_text,
+            chunk_size=500,
+            chunk_overlap=100
+        )
+
         return {
-            "message": "Document uploaded and text extracted successfully.",
-            "document": result
+            "message": "Document processed successfully.",
+            "document": {
+                "filename": document["filename"],
+                "file_type": document["file_type"],
+                "page_count": document["page_count"],
+                "character_count": len(cleaned_text),
+                "chunk_count": len(chunks)
+            },
+            "chunks": chunks
         }
 
     except ValueError as error:
