@@ -87,8 +87,8 @@ The following technologies are being used or planned for implementation.
 | OpenAI Python SDK          | Installed               |
 | OpenAI API integration     | Available as backup     |
 | NVIDIA NIM integration     | Completed and Tested    |
-| Document ingestion         | Next                    |
-| RAG pipeline               | Planned                 |
+| Document ingestion         | Completed and Tested    |
+| RAG pipeline               | Working                 |
 | AI agents                  | Planned                 |
 | Frontend dashboard         | Planned                 |
 | Evaluation framework       | Planned                 |
@@ -148,9 +148,11 @@ This project is also a practical exploration of modern AI engineering concepts, 
 - [x] FastAPI document upload endpoint created
 - [x] TXT upload successfully tested
 - [x] File metadata and character count returned
-- [ ] Build document ingestion pipeline.
-- [ ] PDF upload testing
-- [ ] Text cleaning and chunking
+- [x] Build document ingestion pipeline.
+- [x] Text cleaning and chunking
+- [x] NVIDIA embedding integration (2,048 dimensions)
+- [x] ChromaDB vector strorage
+- [x] Semantic similarity search
 - [ ] Implement RAG and semantic retrieval.
 - [ ] Develop AI agents using LangGraph.
 - [ ] Build React frontend.
