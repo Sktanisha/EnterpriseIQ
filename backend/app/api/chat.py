@@ -1,9 +1,7 @@
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from openai import OpenAIError
-
-from app.services.ai_service import ai_service
+from app.rag.generator import rag_generator
 
 router = APIRouter()
 
@@ -12,8 +10,14 @@ class ChatRequest(BaseModel):
     message: str
 
 
+class Source(BaseModel):
+    filename: str
+    chunk_index: int
+
+
 class ChatResponse(BaseModel):
     answer: str
+    sources: list[Source]
 
 
 @router.post("/chat", response_model=ChatResponse)
@@ -22,20 +26,21 @@ def chat(request: ChatRequest):
     if not request.message.strip():
         raise HTTPException(
             status_code=400,
-            detail="Message cannot be empty"
+            detail="Message cannot be empty."
         )
 
     try:
-        answer = ai_service.generate_response(request.message)
+        result = rag_generator.generate_answer(
+            request.message
+        )
 
-        return ChatResponse(answer=answer)
+        return ChatResponse(
+            answer=result["answer"],
+            sources=result["sources"]
+        )
 
-    except OpenAIError as exc:
-        print("OpenAI error type:", type(exc).__name__)
-        print("HTTP status:", getattr(exc, "status_code", None))
-        print("Error code:", getattr(exc, "code", None))
-
+    except Exception:
         raise HTTPException(
-            status_code=502,
-            detail="AI service is temporarily unavailable"
+            status_code=500,
+            detail="Unable to process your question."
         )
