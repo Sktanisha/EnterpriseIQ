@@ -72,6 +72,22 @@ class VectorStore:
         top_k: int = 3
     ) -> dict:
 
+        if not query.strip():
+            raise ValueError("Search query cannot be empty.")
+
+        if top_k < 1:
+            raise ValueError("top_k must be at least 1.")
+
+        document_count = collection.count()
+
+        # Handle an empty vector database
+        if document_count == 0:
+            return {
+                "documents": [[]],
+                "metadatas": [[]],
+                "distances": [[]]
+            }
+
         query_embedding = embedding_service.generate_embeddings(
             [query],
             input_type="query"
@@ -79,7 +95,7 @@ class VectorStore:
 
         results = collection.query(
             query_embeddings=[query_embedding],
-            n_results=min(top_k, collection.count())
+            n_results=min(top_k, document_count)
         )
 
         return results
