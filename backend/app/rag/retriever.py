@@ -4,6 +4,10 @@ from app.rag.vector_store import vector_store
 
 class Retriever:
 
+    # Initial threshold based on our first retrieval tests.
+    # Lower cosine distance means a stronger match.
+    MAX_DISTANCE = 0.60
+
     def retrieve(
         self,
         question: str,
@@ -29,6 +33,11 @@ class Retriever:
             metadatas,
             distances
         ):
+
+            # Reject weakly relevant chunks
+            if distance > self.MAX_DISTANCE:
+                continue
+
             retrieved_documents.append({
                 "text": text,
                 "source": metadata.get("filename"),
