@@ -159,6 +159,23 @@ This project is also a practical exploration of modern AI engineering concepts, 
 - [ ] Implement AI evaluation and testing.
 - [ ] Containerize and deploy the application.
 
+### RAG Retrieval Quality and Relevance Filtering
+Implemented cosine-distance-based relevance filtering using ChromaDB and NVIDIA Nemotron embeddings.
+
+**Features:**
+- Semantic document retrieval using query embeddings.
+- Cosine-distance-based relevance evaluation.
+- Configurable maximum distance threshold (initially 0.60).
+- Filtering of irrelevant document chunks before LLM generation.
+- Fallback responses when no relevant context is found.
+- Source metadata preservation for retrieved chunks.
+
+**Test results:**
+- Relevant annual leave question: Successfully retrieved supporting policy information.
+- Unrelated office parking question: Rejected irrelevant chunks and returned an appropriate fallback response.
+
+**Next improvement:** More accurate source attribution and duplicate-document handling.
+
 ## Project Status
 
 **Work in Progress (WIP)**
