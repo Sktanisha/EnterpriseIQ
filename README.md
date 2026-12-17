@@ -176,6 +176,20 @@ Implemented cosine-distance-based relevance filtering using ChromaDB and NVIDIA 
 
 **Next improvement:** More accurate source attribution and duplicate-document handling.
 
+### Source-Grounded Citation System
+
+Implemented evidence-based source attribution in the RAG generation pipeline.
+
+**Features:**
+- Assigns unique evidence IDs (S1, S2, S3) to retrieved document chunks.
+- Instructs the LLM to cite evidence IDs instead of generating filenames.
+- Maintains backend-controlled mappings between evidence IDs, filenames, and chunk indexes.
+- Returns source metadata alongside generated answers.
+
+**Validation:** Successfully tested through the FastAPI chat endpoint. The system generated the correct annual paid leave answer and cited the supporting evidence using `[S1]`.
+
+**Next improvement:** Validate generated citation IDs and return only cited sources.
+
 ## Project Status
 
 **Work in Progress (WIP)**
