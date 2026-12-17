@@ -75,7 +75,10 @@ ANSWER:
 
         # Step 5: Generate answer
         answer = ai_service.generate_response(prompt)
-        #answer = "Employees receive 20 days of annual paid leave. [S99]"
+        #answer = "Employees receive 20 days of annual paid leave. [S99]"  //Invalid citation
+        #answer = "Annual leave is 20 days and sick leave is 10 days. [S1] [S2]"  //Multiple valid citation
+        #answer = "Employees receive 20 days of annual paid leave."   //No citation
+        #answer = "Employees receive 20 days of annual paid leave. [S1] [S1]"    //Duplicate citation
 
         # Step 6: Extract and validate citation IDs
         citation_ids = re.findall(r"\[(S\d+)\]", answer)
