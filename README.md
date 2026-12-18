@@ -190,6 +190,34 @@ Implemented evidence-based source attribution in the RAG generation pipeline.
 
 **Next improvement:** Validate generated citation IDs and return only cited sources.
 
+### Citation Validation and Source Attribution
+
+Implemented backend-controlled citation validation in the RAG generation pipeline.
+
+**Key features:**
+- Assigns evidence IDs (`S1`, `S2`, `S3`) to retrieved document chunks.
+- Maps evidence IDs to source filenames and chunk indexes.
+- Extracts citation IDs from LLM-generated responses.
+- Validates citations against the retrieved evidence.
+- Replaces invalid citations with an invalid-citation marker.
+- Returns only sources cited by the generated answer.
+- Removes duplicate source references.
+- Handles responses without citations.
+
+**Validation results:**
+
+| Test | Result |
+|---|---|
+| Valid citation | Passed |
+| Invalid citation | Passed |
+| Multiple valid citations | Passed |
+| Missing citation | Passed |
+| Duplicate citation | Passed |
+
+**Technologies:** Python, FastAPI, ChromaDB, NVIDIA Nemotron, RAG, Regular Expressions.
+
+**Next:** Improve answer-to-evidence verification and evaluate retrieval quality across multiple documents.
+
 ## Project Status
 
 **Work in Progress (WIP)**
