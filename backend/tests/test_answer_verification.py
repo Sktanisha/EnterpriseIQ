@@ -19,10 +19,12 @@ evidence = [
     }
 ]
 
+
 answer = (
-    "Employees receive 20 days of annual paid leave "
-    "and 15 days of paid sick leave."
+    "Employees receive 25 days of annual paid leave "
+    "and 10 days of paid sick leave."
 )
+
 
 result = answer_verification_service.verify_answer(
     answer=answer,
