@@ -1,4 +1,4 @@
-
+import logging
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from app.rag.generator import rag_generator
@@ -40,6 +40,8 @@ def chat(request: ChatRequest):
         )
 
     except Exception:
+        logging.exception("EnterpriseIQ chat processing failed")
+
         raise HTTPException(
             status_code=500,
             detail="Unable to process your question."

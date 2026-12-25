@@ -25,15 +25,24 @@ class EmbeddingService:
         if not texts:
             return []
 
-        response = self.client.embeddings.create(
-            model=self.model,
-            input=texts,
-            encoding_format="float",
-            extra_body={
-                "input_type": input_type,
-                "truncate": "END"
-            }
-        )
+        try:
+            response = self.client.embeddings.create(
+                model=self.model,
+                input=texts,
+                encoding_format="float",
+                extra_body={
+                    "input_type": input_type,
+                    "truncate": "END"
+                }
+            )
+
+        except Exception as exc:
+            print("\n===== NVIDIA EMBEDDING ERROR =====")
+            print("Error:", repr(exc))
+            print("Response body:", getattr(exc, "body", None))
+            print("Status code:", getattr(exc, "status_code", None))
+            print("==================================\n")
+            raise
 
         return [
             item.embedding
