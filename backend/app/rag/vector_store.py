@@ -3,7 +3,7 @@ import chromadb
 from pathlib import Path
 from uuid import uuid4
 
-from app.rag.embeddings import embedding_service
+from app.rag.local_embeddings import local_embedding_service
 
 
 # Persistent database location
@@ -11,8 +11,17 @@ DB_PATH = Path(__file__).resolve().parents[2] / "chroma_db"
 
 client = chromadb.PersistentClient(path=str(DB_PATH))
 
-collection = client.get_or_create_collection(
+
+# Preserve the original NVIDIA collection
+legacy_collection = client.get_or_create_collection(
     name="enterpriseiq_documents",
+    metadata={"hnsw:space": "cosine"}
+)
+
+
+# New collection for local BGE embeddings
+collection = client.get_or_create_collection(
+    name="enterpriseiq_documents_bge",
     metadata={"hnsw:space": "cosine"}
 )
 
@@ -30,7 +39,7 @@ class VectorStore:
 
         texts = [chunk["text"] for chunk in chunks]
 
-        embeddings = embedding_service.generate_embeddings(
+        embeddings = local_embedding_service.generate_embeddings(
             texts,
             input_type="passage"
         )
@@ -80,7 +89,6 @@ class VectorStore:
 
         document_count = collection.count()
 
-        # Handle an empty vector database
         if document_count == 0:
             return {
                 "documents": [[]],
@@ -88,7 +96,7 @@ class VectorStore:
                 "distances": [[]]
             }
 
-        query_embedding = embedding_service.generate_embeddings(
+        query_embedding = local_embedding_service.generate_embeddings(
             [query],
             input_type="query"
         )[0]
